@@ -1,0 +1,48 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+hoso,Nguyen_Van_An_ngap.mp4,file,danh_tinh_ten,cao,Ô 2,nghi tên thật trong file: Nguyen_Van_An_ngap.mp4
+hoso,cab_2252.mp4,ghi_chu,danh_tinh_gps,cao,Ô 2,"toạ độ GPS trong ghi_chu: GPS 21.0285,105.8542 bãi thử"
+dms,cab_1002,120-269,end_nho_hon_start,cao,DMS,dòng 4: end < start
+dms,cab_1005,141-146,su_kien_qua_ngan,cao,DMS,dòng 8: eyes_closed 6 frame
+oms,3,ann=15;18,trung_ghe,cao,Bài 1,"ghế S5: ['adult', 'adult']"
+oms,9,ann=51,tre_ghe_lai,cao,Bài 1,TRE O GHE LAI
+oms,12,ann=85,thieu_thuoc_tinh,cao,Bài 1,THIEU belt
+hoso,cab_2033.mp4,consent_id,thieu_phieu,cao,Ô 2,clip thật (P035) thiếu consent_id
+hoso,cab_2042.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021 (P021): trạng thái=da_rut
+hoso,cab_2051.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021 (P021): trạng thái=da_rut
+hoso,cab_2082.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045 (P045): nguoi_tick=nhan_vien
+hoso,cab_2094.mp4,consent_id,phieu_sai_nguoi,cao,Ô 2,"phiếu C001 của P001, không khớp P002"
+hoso,cab_2115.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045 (P045): nguoi_tick=nhan_vien
+hoso,cab_2184.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021 (P021): trạng thái=da_rut
+hoso,cab_2214.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026 (P026): thiếu tick rut_lai
+hoso,cab_2220.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021 (P021): trạng thái=da_rut
+hoso,cab_2230.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026 (P026): thiếu tick rut_lai
+hoso,cab_2242.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045 (P045): nguoi_tick=nhan_vien
+hoso,cab_2251.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026 (P026): thiếu tick rut_lai
+hoso,cab_2255.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C045 (P045): nguoi_tick=nhan_vien
+hoso,cab_2260.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026 (P026): thiếu tick rut_lai
+hoso,cab_2275.mp4,consent_id,thieu_phieu,cao,Ô 2,clip thật (P039) thiếu consent_id
+hoso,cab_2279.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C021 (P021): trạng thái=da_rut
+hoso,cab_2290.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C026 (P026): thiếu tick rut_lai
+hoso,syn_0001.png,split,synth_trong_test,cao,Ô 3,dữ liệu synth nằm trong tập test
+hoso,syn_0002.png,split,synth_trong_test,cao,Ô 3,dữ liệu synth nằm trong tập test
+hoso,syn_0003.png,split,synth_trong_test,cao,Ô 3,dữ liệu synth nằm trong tập test
+hoso,P002,split,ro_ri_nguoi,cao,Ô 3,"P002 xuất hiện ở nhiều tập: test,train"
+hoso,ma_tran,khau_trang|dem_ir,o_thieu,tb,Ô 1,khau_trang x dem_ir: 7 clip thật < mục tiêu 10
+hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,khau_trang x nang_gat: 0 clip thật < mục tiêu 10
+hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,khau_trang x ham: 8 clip thật < mục tiêu 10
+dms,cab_1001,286-348,su_kien_vs_frame,cao,DMS,dòng 3: sự kiện yawn chỉ có 3/63 frame mouth=yawn
+dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,đoạn mouth=yawn (63 frame) chỉ được sự kiện yawn phủ 3/63
+dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,đoạn eye=closed (48 frame) chỉ được sự kiện eyes_closed phủ 0/48
+dms,cab_1004,92-109,su_kien_vs_frame,cao,DMS,dòng 6: sự kiện eyes_closed (70-109) có 18 frame eye=open
+dms,cab_1004,300-304,gia_tri_khong_hop_le,cao,DMS,cột gaze có giá trị ngoài tập hợp lệ
+dms,cab_1007,189-194,su_kien_vs_frame,cao,DMS,dòng 10: sự kiện eyes_closed (156-194) có 6 frame eye=open
+dms,cab_1007,156-185,chong_lan,cao,DMS,hai sự kiện eyes_closed chồng lấn: dòng 9 (150-185) và dòng 10 (156-194)
+dms,cab_1003,154-171,ear_vs_nhan,cao,DMS × Bài 3,eye=open nhưng EAR thấp 18 frame: mattrai (tb=0.040 < 45%×0.210=0.094)
+dms,cab_1004,92-109,ear_vs_nhan,cao,DMS × Bài 3,eye=open nhưng EAR thấp 18 frame: mattrai (tb=0.053 < 45%×0.298=0.134); matphai (tb=0.063 < 45%×0.303=0.136)
+hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,"toạ độ trong ghi_chu: 21.0131, 105.7768"
+hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,nghi tên thật trong file: tran.thi.binh
+hoso,cab_2276.mp4,ghi_chu,danh_tinh_bien_so,cao,Ô 2,biển số trong ghi_chu: 30A-512.34
+dms,cab_1003,,lech_kich_ban,tb,Tuỳ chọn 2,"kịch bản DMS-03 kỳ vọng {'eyes_closed': 2}, thực tế {'eyes_closed': 1}"
+dms,cab_1005,,lech_kich_ban,tb,Tuỳ chọn 2,"kịch bản DMS-05 kỳ vọng không sự kiện, thực tế {'eyes_closed': 1}"
+dms,cab_1007,,lech_kich_ban,tb,Tuỳ chọn 2,"kịch bản DMS-07 kỳ vọng {'eyes_closed': 1}, thực tế {'eyes_closed': 2}"
+dms,cab_1008,124-175,mar_vs_nhan,tb,Tuỳ chọn 2,"MAR > 0.50 (max=1.09) trong 52 frame nhưng mouth=closed,talk"
