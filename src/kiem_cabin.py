@@ -318,13 +318,63 @@ def todo4_dms_ear(L):
 
 def todo5_bai3_cau_truc(L):
     """TODO-5 (Bài 3, Facial Landmark 50). Với mỗi (clip, frame):
-    - Point ID lặp trong group; skeleton thiếu hẳn (mọi điểm của skeleton không có dòng nào);
+    - Point ID lặp trong cùng frame;
+    - skeleton thiếu hẳn (mọi điểm của một nhóm trong SKELETON đều không có dòng nào);
     - điểm vừa occluded=1 vừa outside=1;
     - trái/phải THEO ẢNH: trung bình x của mattrai (14–21) phải nhỏ hơn matphai (22–29);
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
     Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    pass
+    loi = defaultdict(list)      # (clip, rule, extra) -> list frame
+    for (clip, frame), rows in L["diem"].items():
+        ids = Counter(int(p["point_id"]) for p in rows)
+
+        # Point ID lặp
+        for pid, n in ids.items():
+            if n > 1:
+                loi[(clip, "trung_point_id", str(pid))].append(frame)
+
+        # Skeleton thiếu hẳn (mức nhóm)
+        nhom_thieu = {ten for ten, pts in SKELETON.items() if not any(p in ids for p in pts)}
+        for ten in sorted(nhom_thieu):
+            loi[(clip, "thieu_skeleton", ten)].append(frame)
+
+        # Điểm thiếu lẻ (mức điểm): bỏ qua nếu cả nhóm đã thiếu, hoặc frame có điểm lặp
+        co_trung = any(n > 1 for n in ids.values())
+        for pid in range(50):
+            if pid in ids:
+                continue
+            if any(pid in SKELETON[ten] for ten in nhom_thieu):
+                continue  # đã báo ở mức nhóm
+            if co_trung:
+                continue  # cùng lỗi với trung_point_id
+            loi[(clip, "thieu_skeleton", str(pid))].append(frame)
+
+        # Occluded và outside cùng lúc
+        for p in rows:
+            if p["occluded"] == "1" and p["outside"] == "1":
+                loi[(clip, "occ_va_out", p["point_id"])].append(frame)
+
+        # Trái/phải theo ảnh
+        toa_do = diem_dung_duoc(L, clip, frame)
+        for ten, (trai, phai) in {
+            "mat": (range(14, 22), range(22, 30)),
+            "long_may": (range(0, 5), range(5, 10)),
+        }.items():
+            xt = [toa_do[i][0] for i in trai if i in toa_do]
+            xp = [toa_do[i][0] for i in phai if i in toa_do]
+            if xt and xp and sum(xt) / len(xt) >= sum(xp) / len(xp):
+                loi[(clip, "dao_trai_phai", ten)].append(frame)
+
+    mo_ta = {
+        "trung_point_id": "point_id {} xuất hiện nhiều hơn 1 dòng trong cùng frame",
+        "thieu_skeleton": "{} không có dòng nào trong frame",
+        "occ_va_out": "điểm {} vừa occluded=1 vừa outside=1",
+        "dao_trai_phai": "{}: x trung bình bên trái ảnh không nhỏ hơn bên phải",
+    }
+    for (clip, rule, extra), frs in sorted(loi.items()):
+        for a, b in gop_frame(frs):
+            flag("dms", clip, f"{a}-{b}", rule, "cao", "Bài 3", mo_ta[rule].format(extra))
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
@@ -435,11 +485,60 @@ def tuychon_oms_nang_cao(L):
     """
     pass
 
+
 def tuychon_bai3_vi_tri(L):
-    """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
-    thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ).
+    """(+) Skeleton nhảy > 10% bề rộng mặt giữa hai frame liền nhau.
+    Bề rộng mặt đo bằng khoảng x của các điểm dùng được trong frame đó.
     """
-    pass
+    MARGIN = 0.05
+    NGUONG = 0.10
+    NHOM = {"mattrai": range(14, 22), "matphai": range(22, 30), "moingoai": range(30, 42),
+            "moitrong": range(42, 50), "songmui": range(10, 14),
+            "longmaytrai": range(0, 5), "longmayphai": range(5, 10)}
+
+    # a) Điểm ngoài hộp mặt
+    ngoai = defaultdict(list)            # (clip, point_id) -> list frame
+    for clip, rows in L["frames"].items():
+        for r in rows:
+            f = int(r["frame"])
+            x1, y1, x2, y2 = (float(r[k]) for k in ("face_x1", "face_y1", "face_x2", "face_y2"))
+            w, h = x2 - x1, y2 - y1
+            for i, (x, y) in diem_dung_duoc(L, clip, f).items():
+                if (x < x1 - MARGIN * w or x > x2 + MARGIN * w or
+                        y < y1 - MARGIN * h or y > y2 + MARGIN * h):
+                    ngoai[(clip, i)].append(f)
+    for (clip, i), frs in sorted(ngoai.items()):
+        for a, b in gop_frame(frs):
+            flag("dms", clip, f"{a}-{b}", "diem_ngoai_hop", "tb", "Vị trí Bài 3",
+                 f"điểm {i} nằm ngoài hộp mặt (nới {MARGIN:.0%})")
+
+    # b) Nhảy theo nhóm
+    def _dao(p):
+        t = [p[i][0] for i in range(14, 22) if i in p]
+        ph = [p[i][0] for i in range(22, 30) if i in p]
+        return bool(t and ph and sum(t) / len(t) >= sum(ph) / len(ph))
+
+    theo_clip = defaultdict(set)
+    for clip, frame in L["diem"]:
+        theo_clip[clip].add(frame)
+    for clip, frs in sorted(theo_clip.items()):
+        for f in sorted(frs):
+            truoc = diem_dung_duoc(L, clip, f - 1)
+            nay = diem_dung_duoc(L, clip, f)
+            if not truoc or not nay or _dao(truoc) != _dao(nay):
+                continue
+            xs = [v[0] for v in truoc.values()]
+            bo_rong = max(xs) - min(xs)
+            if bo_rong <= 0:
+                continue
+            nhom_nhay = []
+            for ten, ids in NHOM.items():
+                ds = [math.dist(nay[i], truoc[i]) for i in ids if i in nay and i in truoc]
+                if ds and statistics.median(ds) > NGUONG * bo_rong:
+                    nhom_nhay.append(ten)
+            if nhom_nhay:
+                flag("dms", clip, str(f), "nhay_diem", "tb", "Vị trí Bài 3",
+                     f"nhóm {', '.join(nhom_nhay)} dịch chuyển giữa frame {f-1} và {f}")
 
 # =====================================================================
 def main():
