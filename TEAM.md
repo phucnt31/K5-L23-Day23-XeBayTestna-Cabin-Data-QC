@@ -2,7 +2,7 @@
 
 - Tên nhóm: Xe bay testna
 - Level/lớp: K5-L23
-- URL fork public: https://github.com/VinUni-AI20k/K5-L23-Day23-Cabin-Data-QC
+- URL fork public: https://github.com/phucnt31/K5-L23-Day23-XeBayTestna-Cabin-Data-QC
 
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
